@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taschenrechner</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Taschenrechner</h1>
+
+        <input type="number" id="zahl1" placeholder="Erste Zahl">
+
+        <input type="number" id="zahl2" placeholder="Zweite Zahl">
+
+        <div class="buttons">
+            <button onclick="addieren()">+</button>
+            <button onclick="subtrahieren()">-</button>
+            <button onclick="multiplizieren()">*</button>
+            <button onclick="dividieren()">/</button>
+        </div>
+
+        <h2 id="ergebnis">Ergebnis: </h2>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
