@@ -18,15 +18,18 @@ Kleiner Taschenrechner mit HTML, CSS und JavaScript.
 - git rm
 - git mv
 
-## Branches
+# Zeitreisen
+Per `git checkout 0f89ddf` zu einem älteren Commit gesprungen (detached HEAD),
+mit `git checkout master` zurückgekehrt, Unterschiede mit `git diff` verglichen.
+→ Screenshots: screenshots/zeitreise-detached.png, screenshots/zeitreise-diff.png
 
-- feature-design
-- feature-darkmode
+# Branches und Merge
+Zwei Branches (feature-darkmode, feature-design) erstellt, zwischen ihnen
+gewechselt, feature-darkmode in master gemergt.
+→ Screenshot: screenshots/merge-graph.png
 
-## Pull Request
-
-Pullnummer: 622
-Pulllink: https://github.com/edlich/education/pull/622
+# Pull Request
+https://github.com/edlich/education/pull/626
 
 ## Screenshots
 
