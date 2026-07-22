@@ -1,0 +1,49 @@
+function processOrder(order) {
+  // Validierung
+  if (!order.items || order.items.length === 0) {
+    throw new Error("Bestellung enthält keine Artikel");
+  }
+  if (!order.customer || !order.customer.email) {
+    throw new Error("Kundendaten unvollständig");
+  }
+
+  // Zwischensumme berechnen
+  let subtotal = 0;
+  for (const item of order.items) {
+    subtotal += item.price * item.quantity;
+  }
+
+  // Rabatt berechnen
+  let discount = calculateDiscount(order, subtotal);
+
+  // Steuer berechnen
+  const taxRate = order.customer.country === "DE" ? 0.19 : 0.2;
+  const tax = (subtotal - discount) * taxRate;
+
+  // Versandkosten berechnen
+  let shipping = 4.99;
+  if (subtotal > 50) {
+    shipping = 0;
+  }
+
+  const total = subtotal - discount + tax + shipping;
+
+  console.log(`Rechnung für ${order.customer.email}`);
+  console.log(`Zwischensumme: ${subtotal.toFixed(2)} €`);
+  console.log(`Rabatt: -${discount.toFixed(2)} €`);
+  console.log(`Steuer: ${tax.toFixed(2)} €`);
+  console.log(`Versand: ${shipping.toFixed(2)} €`);
+  console.log(`Gesamt: ${total.toFixed(2)} €`);
+
+  return total;
+}
+
+function calculateDiscount(order, subtotal) {
+    let discount = 0;
+    if (order.customer.isPremium && subtotal > 100) {
+        discount = subtotal * 0.15;
+    } else if (subtotal > 200) {
+        discount = subtotal * 0.05;
+    }
+    return discount;
+}
